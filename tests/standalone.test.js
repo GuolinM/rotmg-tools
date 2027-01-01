@@ -392,5 +392,13 @@ assert(offline.html.includes('home-elsewhere'),
   }
 }
 
+// Ensure the temporary Potion of Lols rename stays reverted and the Dropped By table is included.
+{
+  const pol = privateIndex.records.find(r => r.id === 'item:Potion of Life');
+  assert(pol && pol.name === 'Potion of Life' && !pol.said, 'Potion of Life must have no custom said override');
+  assert(!JSON.stringify(servedIndex).includes('Potion of Lols'), 'served Index must not contain Potion of Lols');
+  assert(served.html.includes('fc2-drop-table') && served.html.includes('data-drop-toggle'), 'served page must include Dropped By table styles and toggle');
+}
+
 console.log('Built scripts compile; download embeds index, theory, wiki and sheets; served startup stays below baseline.');
 console.log('The Skin Viewer is offered by the served page only, and the kept copy says where it went.');
