@@ -373,5 +373,24 @@ for (const absent of ['skin-viewer-data.js', 'var SkinViewerData =', 'skin-viewe
 assert(offline.html.includes('home-elsewhere'),
   'The downloadable copy must say where the Skin Viewer went');
 
+// Ensure search engine exclusion across every served HTML page and robots.txt.
+{
+  const robotsTxt = read('docs/robots.txt');
+  assert(robotsTxt.includes('User-agent: *') && robotsTxt.includes('Disallow: /'), 'docs/robots.txt blocks crawlers');
+  const pages = [
+    'docs/index.html',
+    'docs/Realm-Tools.html',
+    'docs/404.html',
+    'docs/assets/atlas/index.html',
+    'docs/training/index.html',
+    'docs/training/bosses/index.html'
+  ];
+  if (fs.existsSync(path.join(root, 'docs/looks/try.html'))) pages.push('docs/looks/try.html');
+  for (const page of pages) {
+    const html = read(page);
+    assert(html.includes('content="noindex, nofollow, noarchive, nosnippet"'), page + ': missing noindex meta tag');
+  }
+}
+
 console.log('Built scripts compile; download embeds index, theory, wiki and sheets; served startup stays below baseline.');
 console.log('The Skin Viewer is offered by the served page only, and the kept copy says where it went.');
