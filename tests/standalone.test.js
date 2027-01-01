@@ -398,6 +398,9 @@ assert(offline.html.includes('home-elsewhere'),
   assert(pol && pol.name === 'Potion of Life' && !pol.said, 'Potion of Life must have no custom said override');
   assert(!JSON.stringify(servedIndex).includes('Potion of Lols'), 'served Index must not contain Potion of Lols');
   assert(served.html.includes('fc2-drop-table') && served.html.includes('data-drop-toggle'), 'served page must include Dropped By table styles and toggle');
+  assert(served.html.includes('fc2-loc-biome'), 'served page must include biome stack above rank/role tag');
+  assert(served.html.includes('alt="Difficulty"') && served.html.includes('fc2-grave-ico'), 'served page must include gravestone difficulty icon with Difficulty alt text');
+  assert(served.html.includes('fc2-bp-section') && served.html.includes('fc2-bp-word'), 'served page must include dark-blue Blueprint section and word highlight');
 }
 
 console.log('Built scripts compile; download embeds index, theory, wiki and sheets; served startup stays below baseline.');
