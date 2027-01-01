@@ -959,6 +959,7 @@ const SITE = 'https://trolloutt.github.io/rotmg-tools/';
 const SITE_SAYS = 'Every item, boss and dungeon of Realm of the Mad God, with calculators for builds, enchantments, fame and pets.';
 const shareCard = path.join(web, 'assets', 'share', 'card.png');
 const shareTags = [
+  `<link rel="canonical" href="${SITE}">`,
   `<meta name="description" content="${SITE_SAYS}">`,
   '<meta property="og:type" content="website">',
   '<meta property="og:site_name" content="Realm Tools">',
@@ -1068,6 +1069,7 @@ require('./build-training').buildTraining(root, pagesDir);
 // Without this GitHub Pages runs Jekyll over the folder, which ignores files
 // and folders starting with an underscore and rewrites some content.
 fs.writeFileSync(path.join(pagesDir, '.nojekyll'), '');
+fs.writeFileSync(path.join(pagesDir, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 
 /*
  * Where an old link lands.
@@ -1096,7 +1098,8 @@ fs.writeFileSync(path.join(pagesDir, '404.html'), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realm Tools</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <style>
   html { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: .75rem;
